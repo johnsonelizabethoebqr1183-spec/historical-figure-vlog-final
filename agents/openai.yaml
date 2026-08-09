@@ -1,0 +1,4 @@
+interface:
+  display_name: "历史人物vlog成品最终版"
+  short_description: "从人物研究到视频生成、字幕剪辑和剪映草稿交付的完整工作流"
+  default_prompt: "Use $historical-figure-vlog-final to create a finished historical-figure Vlog Jianying draft for 张骞。"
