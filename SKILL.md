@@ -37,6 +37,45 @@ description: Create a complete Chinese historical-figure vertical Vlog using See
 
 将剧本保存为 01_剧本/<人物>一生Vlog_即梦Seedance2Mini_720p_待审.md，并返回该文件路径。除非用户明确回复“剧本通过”或给出全自动授权，禁止提交任何视频任务。
 
+## 按需交付：MiniMax H3 英文电影分镜提示词
+
+仅当用户明确要求“按 MiniMax H3 英文模板改写某一幕提示词”时执行。本步骤只交付英文提示词文本，不替换本技能的 Seedance 2 Mini 生成模型，也不自动向 MiniMax、ComfyUI 或任何外部服务提交任务。
+
+- 从已写好的指定幕中逐项转译；若用户未指定，选择一幕情绪转折或动作最强、且能代表人物面貌一致性的场景。不得改动历史事件、年份、人物关系、镜头意图、人物年龄/面貌锚点、动作顺序、时长或任何已定中文台词。
+- 主体说明、镜头、摄影、环境、表演、音效与禁项全部用英文；角色实际说出的台词保留**原始中文逐字不变**，并写进 `Performance and spoken dialogue`，清楚标明谁说。强制写明：角色画内亲口说中文、精确口型同步、无旁白/无画外音/无后配音。
+- 严格按以下英文结构输出，不要用笼统的一段话：
+
+```text
+Realistic live-action cinematic historical drama, [period and visual look].
+
+Scene overview:
+[faithful English summary of the approved scene only]
+
+Character consistency:
+[complete face anchors, age, hair/beard, clothing; no face replacement]
+
+Storyboard, rapid clean cuts, no dissolves:
+[0s–Xs] Shot 1: ...
+[Xs–Xs] Shot 2: ...
+...
+
+Performance and spoken dialogue:
+[speaker]: “original approved Chinese dialogue, unchanged.”
+
+Camera:
+[distinct angles, close first-person selfie-follow feeling, natural handheld movement; phone/selfie stick/camera/mic always out of frame]
+
+Audio:
+[period ambience, scene-relevant score and sound effects; no narrator]
+
+No text, subtitles, logos, watermarks, animation, cartoon rendering, game CGI, 3D-rendered look, plastic skin, modern objects, or modern architecture.
+```
+
+- 将分镜切成 5 秒/10 秒/15 秒原幕时长内能完成的快速镜头；5 秒至少 3–4 个切镜，10 秒至少 4 个切镜，15 秒至少 5 个切镜。镜头时间范围必须覆盖原幕总时长，角色第一句开口不晚于 0.3 秒，不能用空镜拖时长。
+- 保留“近距离第一人称自拍视频跟拍感”，但英文可表述为 `intimate first-person selfie-follow feeling`；同时明确“do not show phone, selfie stick, camera, microphone, or any modern object”。不得为了匹配动作预告片模板而改成第三方跟拍，或擅自加入追逐、枪战、飞车等原剧本没有的情节。
+- `No text, subtitles` 指画面不得出现烧录文字/水印，不得删去角色画内说出的中文台词。每名配角仍只说其原始标注台词，不得合并角色台词。
+- 把英文提示词 UTF-8 保存为 `01_剧本/<人物>_第X幕_<事件>_MiniMaxH3英文提示词.md`，返回绝对路径。该文件是对照交付物，中文待审剧本仍是唯一事实与台词源。
+
 ## 关卡二：第一幕审核样片
 
 仅在剧本通过后，原样提交一幕代表性提示词。提交正文必须包含本幕完整台词、画内口型、自拍设备画外、快节奏、9:16、720p、seedance-2-mini 和真人影视实拍禁项。使用唯一 client_business_id，避免服务把旧任务当作新任务。
@@ -74,7 +113,7 @@ description: Create a complete Chinese historical-figure vertical Vlog using See
 请严格执行 historical-figure-vlog-final/SKILL.md，人物是【人物名】。
 只使用 seedance-2-mini，9:16、720p、真人影视实拍；不得换模型、不得改已通过剧本、不得输出或写入任何 API Key。
 先建立独立项目文件夹并只交付待审剧本，等待我回复“剧本通过”。
-样片通过后，先对每段原声做 ASR/听辨，物理裁掉首尾大段无声，再创建剪映草稿；保留原片口型人声 1.0，不加重复配音。标题、短句同步字幕、逐幕 BGM、0.5 秒 fade、封面/API 限制必须严格按技能执行。每一步保存 UTF-8 产物并返回绝对路径。
+样片通过后，先对每段原声做 ASR/听辨，物理裁掉首尾大段无声，再创建剪映草稿；保留原片口型人声 1.0，不加重复配音。标题、短句同步字幕、逐幕 BGM、第一段0秒淡入4秒淡出/其余4秒淡入淡出、每段边界约1秒闪黑或闪白、封面/API 限制必须严格按技能执行。每一步保存 UTF-8 产物并返回绝对路径。
 ```
 
 若其他模型没有本机视频生成或剪映 API 权限，它可以完成研究、剧本、裁切表、字幕表、BGM 表和 API 请求模板，但必须明确报告缺少的权限；不得伪造“已生成视频”“已保存草稿”或草稿链接。若其所在平台不支持本机文件与 API 调用，应把所有待执行命令、输入文件和预期产物路径交给具备权限的执行端。
